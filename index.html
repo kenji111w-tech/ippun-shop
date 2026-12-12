@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>② 1分ショップ — ちょいあそび</title>
+<meta name="description" content="お客さんの ちゅうもんどおりに 袋に つめる、1分間の お店ゲーム">
+<meta name="theme-color" content="#26315a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="1分ショップ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<section class="screen wrap" id="scr-ready"></section>
+
+<section class="screen play shop-play" id="scr-play" hidden>
+  <div class="hud">
+    <button class="iconbtn" id="quit" aria-label="やめる">やめる</button>
+    <div class="mid">のこり <b id="sec">60</b> びょう</div>
+    <div class="scorebox"><b id="sales">0</b><span>円 うりあげ</span></div>
+  </div>
+  <div class="timebar" id="tbar"><i id="tfill"></i></div>
+
+  <div class="counter" id="counter">
+    <div class="cust" id="cust">
+      <div class="face" id="face"></div>
+      <div class="mood" id="mood"></div>
+      <div class="wait" id="wait" aria-label="まち時間"><i id="wfill"></i></div>
+    </div>
+    <div class="bubble" id="bubble">
+      <div class="tag" id="ctag" hidden></div>
+      <ul class="order" id="order"></ul>
+    </div>
+    <div class="streak" id="streak" hidden></div>
+  </div>
+
+  <div class="bag" id="bag" role="button" aria-label="ふくろ。タップで 1つ もどす">
+    <div class="bag-label"><span>ふくろ</span><small>タップで 1つ もどす</small></div>
+    <div class="bag-items" id="bag-items"></div>
+  </div>
+
+  <div class="shelf" id="shelf"></div>
+  <button class="btn primary checkout" id="checkout">お会計</button>
+  <div class="msg-pop" id="pop" aria-live="polite" hidden></div>
+</section>
+
+<section class="screen wrap" id="scr-result" hidden></section>
+
+<div id="modals"></div>
+
+<script>window.HM_HERE = { repo: 'ippun-shop', depth: 0 };</script>
+<script src="js/core.js"></script>
+<script src="js/games.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
