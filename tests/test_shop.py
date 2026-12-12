@@ -115,7 +115,7 @@ def test_first_play(browser, base):
     pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
     total = gain + gain2 + gain3
     check("60秒で おわり → 結果", pg.inner_text("#res-num").replace(",", "").startswith(str(total)), pg.inner_text("#res-num"))
-    check("店の格：屋台（15,000円 未満）", pg.inner_text("#rank-name") == "屋台" and "大衆酒場" in pg.inner_text("#rank-panel"))
+    check("店の格：屋台（13,000円 未満）", pg.inner_text("#rank-name") == "屋台" and "大衆酒場" in pg.inner_text("#rank-panel"))
     check("間違えたところの振り返り", "唐揚げが1皿多い" in pg.inner_text("#scr-result"))
     bd = pg.inner_text("#breakdown")
     check("売上の内訳（品代・チップ・ボーナス・客単価・平均提供時間・正確率 75%）", "品代" in bd and "客単価" in bd and "平均提供時間" in bd and "75%" in bd.replace("\t", "").replace("\n", ""), bd)
@@ -222,7 +222,7 @@ def test_rank_and_badges(browser, base):
     print("[3] 店の格5段階・たくさん売る・実績")
     ctx, pg = new_page(browser, base, storage=json.dumps(QUIET))
     pg.goto(base + R)
-    ranks = pg.evaluate("[0, 14999, 15000, 29999, 30000, 44999, 45000, 59999, 60000, 99999].map(function(v){ return __shop.rankOf(v).name; })")
+    ranks = pg.evaluate("[0, 12999, 13000, 23999, 24000, 33999, 34000, 51999, 52000, 99999].map(function(v){ return __shop.rankOf(v).name; })")
     check("店の格：屋台→大衆酒場→人気店→名店→行列のできる店", ranks == ["屋台", "屋台", "大衆酒場", "大衆酒場", "人気店", "人気店", "名店", "名店", "行列のできる店", "行列のできる店"], ranks)
     pg.click("#start")
     n = 0
@@ -247,11 +247,25 @@ def test_rank_and_badges(browser, base):
     check("たくさん売ると 上の格（%s・%d円・%d組）" % (rank, m["score"], m["served"]), rank == exp and rank != "屋台", m)
     b = d["badges"]["shop"]
     check("実績：10組連続・ミスゼロ・大衆酒場・平均3秒台", all(k in b for k in ("first", "shoten", "streak10", "nomiss", "speed")), b)
+    want = [k for k, mn in (("shoten", 13000), ("super", 24000), ("dept", 34000), ("legend", 52000)) if m["score"] >= mn]
+    check("店の格の実績は 区切り（C.RANKS）どおり（%d円 → %s）" % (m["score"], want), all(k in b for k in want) and not any(k in b for k in ("shoten", "super", "dept", "legend") if k not in want), b)
+    check("実績の説明も 新しい区切り（13,000・24,000・34,000・52,000円）", all(x in open(helpers.REPO + "/js/games.js", encoding="utf-8").read() for x in ("13,000円", "24,000円", "34,000円", "52,000円")))
     pg.wait_for_timeout(300)
     shot(pg, "shop-result.png")
     pg.evaluate("document.querySelector('#rank-panel').scrollIntoView()")
     shot(pg, "shop-result-full.png", full=True)
     ctx.close()
+
+
+def test_rank_sim(browser, base):
+    print("[3b] 店の格の区切り：人の遊び方を まねた 自動操作（tools/sim_rank.py・乱数固定）")
+    sys.path.insert(0, helpers.REPO + "/tools")
+    import sim_rank
+    rows = sim_rank.run(12, out=lambda s: print("    " + s), browser=browser, base=base)
+    a, b, c = rows["初めて"], rows["慣れた"], rows["上手"]
+    check("初めての人：中央値が「大衆酒場」（13,000円）の 前後（9,000〜19,000円）", 9000 <= a["med"] <= 19000, a)
+    check("慣れた人：中央値が 人気店（24,000〜33,999円）・よい回は 名店にも", 24000 <= b["med"] < 34000 and b["max"] >= 34000, b)
+    check("上手な人：中央値は 名店・上位だけが 行列のできる店（52,000円）に 届く", 34000 <= c["med"] < 52000 and c["max"] >= 52000 and c["q25"] < 52000, c)
 
 
 def test_broken_storage(browser, base):
@@ -380,7 +394,7 @@ def main():
     srv, base = start_server()
     t0 = time.time()
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
-    tests = [test_first_play, test_difficulty, test_rank_and_badges, test_broken_storage, test_widths, test_settings_pwa, test_quit_at_close_and_landscape, test_migrate]
+    tests = [test_first_play, test_difficulty, test_rank_and_badges, test_rank_sim, test_broken_storage, test_widths, test_settings_pwa, test_quit_at_close_and_landscape, test_migrate]
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for t in tests:

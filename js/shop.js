@@ -38,12 +38,12 @@
     BAG_MAX: 8,
     NEXT_DELAY: 0.7,             // つぎの お客さんまで（びょう）
     MOOD: [0.6, 0.3],            // ゲージが 6わり いじょう にこにこ、3わり いじょう ふつう、それより下 イライラ
-    RANKS: [                     // 店の格（売上）。★の数でも示す
-      { min: 0, name: '屋台', id: 'yatai', star: 1 },
-      { min: 15000, name: '大衆酒場', id: 'shoten', star: 2 },
-      { min: 30000, name: '人気店', id: 'super', star: 3 },
-      { min: 45000, name: '名店', id: 'dept', star: 4 },
-      { min: 60000, name: '行列のできる店', id: 'legend', star: 5 }
+    RANKS: [                     // 店の格（売上）。★の数でも示す。区切りは tools/sim_rank.py の 自動操作で 決めた：
+      { min: 0, name: '屋台', id: 'yatai', star: 1 },             // 初めての人の 中央値が 大衆酒場の 区切りの 前後
+      { min: 13000, name: '大衆酒場', id: 'shoten', star: 2 },
+      { min: 24000, name: '人気店', id: 'super', star: 3 },       // 慣れた人は ほぼ 人気店、よい回で 名店
+      { min: 34000, name: '名店', id: 'dept', star: 4 },
+      { min: 52000, name: '行列のできる店', id: 'legend', star: 5 } // 上手な人の 上位2割ほどが やっと届く
     ]
   };
   var ITEM = {};
@@ -68,10 +68,8 @@
     badgeOK: function (id, rec) {
       switch (id) {
         case 'first': return rec.served >= 1;
-        case 'shoten': return rec.score >= 15000;
-        case 'super': return rec.score >= 30000;
-        case 'dept': return rec.score >= 45000;
-        case 'legend': return rec.score >= 60000;
+        case 'shoten': case 'super': case 'dept': case 'legend':
+          return rec.score >= C.RANKS.filter(function (r) { return r.id === id; })[0].min;
         case 'streak10': return rec.streak >= 10;
         case 'nomiss': return rec.served >= 10 && rec.wrong === 0 && rec.left === 0;
         case 'party': return rec.party >= 3;

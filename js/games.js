@@ -10,10 +10,10 @@
   HM.BADGES = {
     shop: [
       { id: 'first', mark: '1', name: '開店', desc: '注文どおりに1組提供する' },
-      { id: 'shoten', mark: '衆', name: '大衆酒場', desc: '1回で売上 15,000円' },
-      { id: 'super', mark: '人', name: '人気店', desc: '1回で売上 30,000円' },
-      { id: 'dept', mark: '名', name: '名店', desc: '1回で売上 45,000円' },
-      { id: 'legend', mark: '列', name: '行列のできる店', desc: '1回で売上 60,000円' },
+      { id: 'shoten', mark: '衆', name: '大衆酒場', desc: '1回で売上 13,000円' },
+      { id: 'super', mark: '人', name: '人気店', desc: '1回で売上 24,000円' },
+      { id: 'dept', mark: '名', name: '名店', desc: '1回で売上 34,000円' },
+      { id: 'legend', mark: '列', name: '行列のできる店', desc: '1回で売上 52,000円' },
       { id: 'streak10', mark: '連', name: '10組連続', desc: '10組続けて注文どおりに提供' },
       { id: 'nomiss', mark: '◎', name: 'ミスゼロ', desc: '10組以上、間違いも帰られもなし' },
       { id: 'rush3', mark: '急', name: '早業', desc: '急ぎの客を1回で3組' },
