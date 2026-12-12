@@ -112,6 +112,7 @@ def test_first_play(browser, base):
     # 終わり
     pg.evaluate("__shop.setTime(59.5)")
     pg.wait_for_selector("#scr-result:not([hidden])", timeout=5000)
+    pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
     total = gain + gain2 + gain3
     check("60秒で おわり → 結果", pg.inner_text("#res-num").replace(",", "").startswith(str(total)), pg.inner_text("#res-num"))
     check("ランク：屋台（3,000円 未満）", pg.inner_text("#rank-name") == "屋台" and "商店" in pg.inner_text("#rank-panel"))
@@ -225,6 +226,7 @@ def test_rank_and_badges(browser, base):
             pg.evaluate("__shop.setTime(Math.max(__shop.state().t, 30))")
     pg.evaluate("__shop.setTime(59.9)")
     pg.wait_for_selector("#scr-result:not([hidden])", timeout=5000)
+    pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
     d = stored(pg)
     m = d["games"]["shop"]["modes"]["normal"]["last"]
     rank = pg.inner_text("#rank-name")
@@ -252,6 +254,7 @@ def test_broken_storage(browser, base):
         g, _ = serve(pg)
         pg.evaluate("__shop.setTime(59.9)")
         pg.wait_for_selector("#scr-result:not([hidden])", timeout=5000)
+        pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
         check("記録が %s でも 遊べて 保存できる" % name, stored(pg)["games"]["shop"]["modes"]["normal"]["best"] == g)
         ctx.close()
     ctx, pg = new_page(browser, base, init=NO_STORAGE)
@@ -261,6 +264,7 @@ def test_broken_storage(browser, base):
     serve(pg)
     pg.evaluate("__shop.setTime(59.9)")
     pg.wait_for_selector("#scr-result:not([hidden])", timeout=5000)
+    pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
     check("localStorage が使えなくても 遊べる", pg.is_visible("#rank-name"))
     ctx.close()
 
@@ -286,6 +290,7 @@ def test_widths(browser, base):
         pg.evaluate("__shop.hold(false)")
         pg.evaluate("__shop.setTime(59.9)")
         pg.wait_for_selector("#scr-result:not([hidden])", timeout=5000)
+        pg.wait_for_timeout(550)  # 結果が出た直後の タップは むし（連打よけ）
         ok_res = no_overflow(pg)
         check("幅 %d：はじめ・プレイ（棚・お会計が 画面内・高さ40px以上）・結果" % w, ok_ready and ok_play and ok_res, (ok_ready, ok_play, ok_res, boxes))
         ctx.close()
