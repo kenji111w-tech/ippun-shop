@@ -30,9 +30,9 @@
     RUSH_WAIT: 0.6, RUSH_TIP: 2,
     BULK_CHANCE: 0.1,            // まとめ買い：5〜6こ、まち時間 ×1.3、ボーナス 200円
     BULK_MIN: 5, BULK_MAX: 6, BULK_WAIT: 1.3, BULK_BONUS: 200,
-    TIP_RATE: 0.4,               // チップ = 商品代 × 0.4 × のこり時間の わりあい（10円きざみ）
+    TIP_RATE: 0.3,               // チップ = 商品代 × 0.3 × のこり時間の わりあい（10円きざみ）
     STREAK_FROM: 3,              // 3人つづけて せいかいから はんじょう ボーナス
-    STREAK_STEP: 50, STREAK_MAX: 300,
+    STREAK_STEP: 30, STREAK_MAX: 150,  // 3人目 +30円、4人目 +60円 … 150円まで
     BAG_MAX: 8,
     NEXT_DELAY: 0.7,             // つぎの お客さんまで（びょう）
     MOOD: [0.6, 0.3],            // ゲージが 6わり いじょう にこにこ、3わり いじょう ふつう、それより下 イライラ

@@ -86,6 +86,7 @@ def test_first_play(browser, base):
     check("待ち時間が へると ふつう の顔", pg.inner_text("#mood") == "ふつう" and "m1" in pg.get_attribute("#wait", "class"))
     pg.evaluate("__shop.tick(%f)" % (w * 0.3))
     check("もっと へると イライラ の顔（もようつきの ゲージ）", pg.inner_text("#mood") == "イライラ" and "m2" in pg.get_attribute("#wait", "class"))
+    pg.wait_for_timeout(1400)
     shot(pg, "shop-play-irritated.png")
     pg.evaluate("__shop.tick(%f)" % (w * 0.3))
     s = st(pg)
@@ -95,9 +96,11 @@ def test_first_play(browser, base):
     wait_cust(pg)
     pg.evaluate("__shop.hold(true)")
     pg.evaluate("__shop.setCustomer('normal', [{type:'item', id:'apple', n:2}, {type:'item', id:'bread', n:1}])")
-    pg.wait_for_timeout(450)
-    pg.evaluate("__shop.tick(1.5)")
+    pg.wait_for_timeout(1400)
+    pg.evaluate("__shop.tick(%f)" % (st(pg)["cust"]["wait"] * 0.5))
+    put(pg, ["apple"])
     shot(pg, "shop-play.png")
+    pg.click("#bag .bag-label")
     put(pg, ["apple", "bread", "bread"])
     pg.click("#checkout")
     why = pg.inner_text("#why")
@@ -178,6 +181,7 @@ def test_difficulty(browser, base):
     shot(pg, "shop-play-twist.png")
     # 特別なお客さん：いそぎ
     lines = "[{type:'item',id:'apple',n:1},{type:'item',id:'milk',n:1},{type:'item',id:'bread',n:1}]"
+    C = pg.evaluate("__shop.C")
     pg.evaluate("__shop.setCustomer('normal', %s)" % lines)
     wn = st(pg)["cust"]["wait"]
     pg.evaluate("__shop.setCustomer('rush', %s)" % lines)
@@ -188,7 +192,7 @@ def test_difficulty(browser, base):
     pg.click("#checkout")
     g = st(pg)["sales"] - b
     goods = 120 + 180 + 150
-    check("いそぎは チップ 2ばい", g >= goods + round(goods * 0.4 * 2 * 0.95 / 10) * 10 - 10, g)
+    check("いそぎは チップ 2ばい", g >= goods + round(goods * C["TIP_RATE"] * 2 * 0.95 / 10) * 10 - 10, g)
     pg.evaluate("__shop.setCustomer('bulk', [{type:'item',id:'apple',n:3},{type:'item',id:'banana',n:2}])")
     check("まとめ買いの しるし", "まとめ買い" in pg.inner_text("#ctag"))
     put(pg, ["apple", "apple", "apple", "banana", "banana"])
