@@ -127,7 +127,7 @@ def test_first_play(browser, base):
     check("もう一回で すぐ はじまる", pg.is_visible("#scr-play") and pg.is_hidden("#tut") and st(pg)["sales"] == 0)
     pg.click("#quit")
     check("やめると はじめの画面", pg.is_visible("#scr-ready") and stored(pg)["games"]["shop"]["modes"]["normal"]["plays"] == 1)
-    pg.goto(base + "top/")
+    pg.goto(base + "choi-asobi/")
     card = pg.inner_text('a[data-game="shop"]')
     check("トップに②のベスト・バッジ", ("ベスト " + "{:,}".format(total) + "円") in card and "バッジ 1/8" in card, card)
     ctx.close()
@@ -307,7 +307,7 @@ def test_settings_pwa(browser, base):
     check("色の見分けサポート：保存・html.cvd", stored(pg)["settings"]["cvd"] is True and pg.evaluate("document.documentElement.classList.contains('cvd')"))
     pg.click("#settings [data-close]")
     pwa_checks(pg, R)
-    check("トップへの リンク（../top/）", pg.get_attribute("#home-link", "href") == "../top/")
+    check("トップへの リンク（../choi-asobi/）", pg.get_attribute("#home-link", "href") == "../choi-asobi/")
     ctx.close()
 
 
