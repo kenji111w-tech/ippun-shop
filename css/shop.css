@@ -132,3 +132,12 @@
   .item .in { font-size: 13px; }
   .bag-label { width: 52px; }
 }
+/* 横向き（高さが ひくい）：左に お客さん・ふくろ、右に たな・お会計（たなが お会計に かくれないように） */
+@media (orientation: landscape) and (max-height: 520px) {
+  .shop-play { display: grid; max-width: 920px; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr auto; column-gap: 10px; }
+  .shop-play .hud, .shop-play .timebar { grid-column: 1 / -1; }
+  .shop-play .counter { grid-column: 1; grid-row: 3; align-self: start; }
+  .shop-play .bag { grid-column: 1; grid-row: 4; }
+  .shop-play .shelf { grid-column: 2; grid-row: 3; grid-auto-rows: minmax(40px, 1fr); }
+  .shop-play .checkout { grid-column: 2; grid-row: 4; min-height: 48px; }
+}
