@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>② 1分ショップ — ちょいあそび</title>
-<meta name="description" content="お客さんの ちゅうもんどおりに 袋に つめる、1分間の お店ゲーム">
-<meta name="theme-color" content="#26315a">
+<title>1分酒場 — 1分ショップ</title>
+<meta name="description" content="客の注文どおりにお盆へのせて提供する、60秒の居酒屋ゲーム。売上・客単価・平均提供時間で腕を磨く。">
+<meta name="theme-color" content="#120e0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="1分ショップ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="1分酒場">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -22,9 +22,9 @@
 
 <section class="screen play shop-play" id="scr-play" hidden>
   <div class="hud">
-    <button class="iconbtn" id="quit" aria-label="やめる">やめる</button>
-    <div class="mid">のこり <b id="sec">60</b> びょう</div>
-    <div class="scorebox"><b id="sales">0</b><span>円 うりあげ</span></div>
+    <button class="iconbtn" id="quit" aria-label="中断">中断</button>
+    <div class="mid">残り <b id="sec">60</b> 秒</div>
+    <div class="scorebox"><b id="sales">0</b><span>円 売上</span></div>
   </div>
   <div class="timebar" id="tbar"><i id="tfill"></i></div>
 
@@ -32,7 +32,7 @@
     <div class="cust" id="cust">
       <div class="face" id="face"></div>
       <div class="mood" id="mood"></div>
-      <div class="wait" id="wait" aria-label="まち時間"><i id="wfill"></i></div>
+      <div class="wait" id="wait" aria-label="待ち時間"><i id="wfill"></i></div>
     </div>
     <div class="bubble" id="bubble">
       <div class="tag" id="ctag" hidden></div>
@@ -41,13 +41,13 @@
     <div class="streak" id="streak" hidden></div>
   </div>
 
-  <div class="bag" id="bag" role="button" aria-label="ふくろ。タップで 1つ もどす">
-    <div class="bag-label"><span>ふくろ</span><small>タップで 1つ もどす</small></div>
+  <div class="bag" id="bag" role="button" aria-label="お盆。タップで1つ戻す">
+    <div class="bag-label"><span>お盆</span><small>タップで1つ戻す</small></div>
     <div class="bag-items" id="bag-items"></div>
   </div>
 
   <div class="shelf" id="shelf"></div>
-  <button class="btn primary checkout" id="checkout">お会計</button>
+  <button class="btn primary checkout" id="checkout">提供する</button>
   <div class="msg-pop" id="pop" aria-live="polite" hidden></div>
 </section>
 
@@ -55,7 +55,7 @@
 
 <div id="modals"></div>
 
-<script>window.HM_HERE = { repo: 'ippun-shop', depth: 0 };</script>
+<script>window.HM_APP = { id: 'shop', key: 'ippun-shop.v2', legacyKey: 'hima.v1' };</script>
 <script src="js/core.js"></script>
 <script src="js/games.js"></script>
 <script src="js/sound.js"></script>

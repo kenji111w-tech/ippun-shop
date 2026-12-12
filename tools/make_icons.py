@@ -1,35 +1,30 @@
-"""② 1分ショップのアイコン（オリジナルの図形）: python3 tools/make_icons.py"""
-from PIL import Image, ImageDraw
+"""1分酒場のアイコン（提灯と のれん。オリジナルの図形）: python3 tools/make_icons.py"""
+from PIL import Image, ImageDraw, ImageFont
 import os
-S = 2048
-img = Image.new("RGB", (S, S), "#fbe7c6")
+S = 1024
+img = Image.new("RGB", (S, S), (18, 14, 12))
 d = ImageDraw.Draw(img)
-ol = "#2b1d14"; w = 36
-# お店の やね（しまもよう）
-for i in range(6):
-    c = "#d9480f" if i % 2 == 0 else "#fffdf6"
-    x0 = 120 + i * 301
-    d.rectangle([x0, 220, x0 + 301, 620], fill=c)
-    d.pieslice([x0, 470, x0 + 301, 770], 0, 180, fill=c, outline=ol, width=24)
-d.rectangle([120, 220, 1926, 620], outline=ol, width=w)
-# かうんたー
-d.rectangle([120, 1560, 1926, 1900], fill="#a0643a", outline=ol, width=w)
-# ふくろ
-d.polygon([(560, 900), (1490, 900), (1580, 1700), (470, 1700)], fill="#fffdf6", outline=ol)
-d.line([(560, 900), (1490, 900), (1580, 1700), (470, 1700), (560, 900)], fill=ol, width=w)
-d.arc([760, 700, 1290, 1120], 190, 350, fill=ol, width=50)
-# ふくろの 中身（りんご・パン）
-d.ellipse([640, 760, 940, 1060], fill="#e0332b", outline=ol, width=30)
-d.line([790, 760, 820, 680], fill=ol, width=30)
-d.rounded_rectangle([1000, 720, 1400, 1000], radius=120, fill="#e9b36a", outline=ol, width=30)
-# ￥マーク の まる
-d.ellipse([820, 1150, 1230, 1560], fill="#ffc857", outline=ol, width=w)
-d.line([920, 1240, 1025, 1360, 1130, 1240], fill=ol, width=50)
-d.line([1025, 1360, 1025, 1490], fill=ol, width=50)
-d.line([930, 1380, 1120, 1380], fill=ol, width=40)
-d.line([930, 1440, 1120, 1440], fill=ol, width=40)
+# のれん
+for i in range(4):
+    x = 40 + i * 240
+    d.rectangle([x, 0, x + 220, 300], fill=(28, 39, 51))
+# 提灯
+cx, cy = 512, 600
+d.line([cx, 300, cx, 360], fill=(60, 60, 60), width=14)
+d.rectangle([cx - 120, 350, cx + 120, 390], fill=(40, 30, 24))
+d.ellipse([cx - 230, 370, cx + 230, 830], fill=(224, 97, 43))
+for k in range(-3, 4):
+    y = cy + k * 58
+    d.arc([cx - 230, y - 40, cx + 230, y + 40], 0, 180, fill=(150, 50, 20), width=6)
+d.rectangle([cx - 120, 810, cx + 120, 850], fill=(40, 30, 24))
+font = None
+for f in ["/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"]:
+    if os.path.exists(f):
+        font = ImageFont.truetype(f, 300, index=0)
+        break
+d.text((cx, cy + 10), "酒", font=font, fill=(42, 12, 5), anchor="mm")
+d.rectangle([0, 930, S, S], fill=(59, 38, 24))
 out = os.path.join(os.path.dirname(__file__), "..", "icons")
-os.makedirs(out, exist_ok=True)
 for n in (180, 192, 512):
     img.resize((n, n), Image.LANCZOS).save(os.path.join(out, f"icon-{n}.png"), optimize=True)
 print("ok")
