@@ -395,6 +395,8 @@
   });
   $('#checkout').addEventListener('click', checkout);
   $('#quit').addEventListener('click', function () {
+    clearTimeout(finishT);
+    if (S && S.over) finish(true); // へいてんの あとに やめた：記録・スタンプは のこす（けっかは 出さない）
     if (S) S.alive = false;
     cancelAnimationFrame(raf);
     HM.sound.bgmStop();
@@ -440,8 +442,10 @@
     cancelAnimationFrame(raf);
     HM.sound.bgmStop();
     toastPop('<b>へいてん！</b>', 'info', 900);
-    setTimeout(finish, 900);
+    var mine = S;
+    finishT = setTimeout(function () { if (S === mine) finish(); }, 900);
   }
+  var finishT = 0;
 
   function rankSVG(id) {
     var s = '<svg viewBox="0 0 120 90" class="rank-svg" aria-hidden="true"><rect x="0" y="80" width="120" height="10" fill="#a0643a"/>';
@@ -456,10 +460,12 @@
     return s + '</svg>';
   }
 
-  function finish() {
+  function finish(silent) {
+    if (S.recorded) return;
+    S.recorded = true;
     var rank = rankOf(S.sales), idx = C.RANKS.indexOf(rank), next = C.RANKS[idx + 1];
     var rec = { score: S.sales, served: S.served, wrong: S.wrong, left: S.left, streak: S.maxStreak, rush: S.rush, bulk: S.bulk, rank: rank.id };
-    HM.sound.play('end');
+    if (silent !== true) HM.sound.play('end');
     var steps = C.RANKS.map(function (r, i) {
       return '<li class="' + (i <= idx ? 'on' : '') + (i === idx ? ' me' : '') + '">' + (i <= idx ? '✓ ' : '') + HM.esc(r.name) + '</li>';
     }).join('');
@@ -472,7 +478,7 @@
       extra += '<div class="panel"><h3>まちがえた ところ</h3><ul class="miss-list">' + mistakes.map(function (m) { return '<li>' + HM.esc(m.why) + '</li>'; }).join('') + '</ul></div>';
     }
     G.finish({
-      rec: rec,
+      rec: rec, silent: silent === true,
       subHTML: '<div class="sub-m">お店の ランク：<b>' + HM.esc(rank.name) + '</b></div>',
       extraHTML: extra,
       stats: [[S.served + '<small>人</small>', 'おかいけい', 'res-served'], [S.maxStreak + '<small>れん</small>', 'れんぞく', 'res-streak'], [(S.wrong + S.left) + '<small>人</small>', 'ざんねん', 'res-miss']],

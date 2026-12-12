@@ -316,11 +316,40 @@ def test_settings_pwa(browser, base):
     ctx.close()
 
 
+def test_quit_at_close_and_landscape(browser, base):
+    print("[7] へいてん 直後の やめる・すぐ もう一回・横向き")
+    ctx, pg = new_page(browser, base, storage=json.dumps(QUIET))
+    pg.goto(base + R)
+    pg.click("#start")
+    serve(pg)
+    sales = st(pg)["sales"]
+    pg.evaluate("__shop.setTime(59.95)")
+    pg.wait_for_function("__shop.state().over")
+    pg.click("#quit")                    # 「へいてん！」の あいだに やめる
+    pg.click("#start")                   # すぐ もう一回
+    pg.wait_for_timeout(1300)
+    d = stored(pg)["games"]["shop"]["modes"]["normal"]
+    check("へいてん 直後に やめても 結果画面は 出ない・新しい プレイは つづく", pg.is_visible("#scr-play") and not st(pg)["over"], st(pg))
+    check("やめる前の 売上は 1回だけ 記録", d["plays"] == 1 and d["best"] == sales, d)
+    ctx.close()
+    # 横向き（844×390）：たなの 9こ ぜんぶが 見えて おせる（お会計に かくれない）
+    ctx, pg = new_page(browser, base, width=844, height=390, storage=json.dumps(QUIET))
+    pg.goto(base + R)
+    pg.click("#start")
+    pg.evaluate("__shop.setTime(45)")
+    pg.wait_for_timeout(300)
+    vis = pg.evaluate("""[...document.querySelectorAll('#shelf .item')].map(b => { const r = b.getBoundingClientRect();
+        const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!e && b.contains(e) && r.bottom <= innerHeight; })""")
+    co = pg.evaluate("document.querySelector('#checkout').getBoundingClientRect().bottom <= innerHeight")
+    check("横向き：たな 9こ・お会計が 画面に おさまる", len(vis) == 9 and all(vis) and co, vis)
+    ctx.close()
+
+
 def main():
     srv, base = start_server()
     t0 = time.time()
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
-    tests = [test_first_play, test_difficulty, test_rank_and_badges, test_broken_storage, test_widths, test_settings_pwa]
+    tests = [test_first_play, test_difficulty, test_rank_and_badges, test_broken_storage, test_widths, test_settings_pwa, test_quit_at_close_and_landscape]
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for t in tests:
