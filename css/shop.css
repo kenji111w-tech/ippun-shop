@@ -149,3 +149,32 @@
 .cust { position: relative; }
 .ts-bag small { color: var(--accent); }
 @media (max-width: 350px) { .rank-steps li { font-size: 10px; } .rank-svg { width: 100px; } }
+
+/* --- KYUPPO UI（dark）に合わせた 1分酒場 だけの調整（見た目のみ） --- */
+/* 黄色は「提供する」「開店」と いいこと（連続・自己ベスト）だけ。値段・売上・お盆の字は 落ち着いた色に */
+:root[data-kyu-theme] .shop-play .scorebox b { color: var(--kyu-ink); }
+:root[data-kyu-theme] .timebar i { background: var(--kyu-ink-2); }
+:root[data-kyu-theme] .item .ip { color: var(--kyu-ink-2); }
+:root[data-kyu-theme] .bag-label { color: var(--kyu-ink); }
+:root[data-kyu-theme] .ts-bag small { color: var(--kyu-ink-2); }
+:root[data-kyu-theme] .item { border-radius: 12px; }
+:root[data-kyu-theme] .item:active { transform: translateY(2px); }
+:root[data-kyu-theme] .checkout { min-height: 62px; }
+/* 結果：大きな数字と「店の格」が重ならないように。格は 黄色ではなく 白の太字で */
+:root[data-kyu-theme] .res-score .num { line-height: 1.12; }
+:root[data-kyu-theme] .res-score .sub-m { margin-top: 2px; letter-spacing: .04em; }
+:root[data-kyu-theme] .res-score .sub-m b { color: var(--kyu-ink); }
+:root[data-kyu-theme] .rank-steps li { border-radius: 8px; }
+:root[data-kyu-theme] .rank-steps li.me { border-color: var(--kyu-ink-2); }
+:root[data-kyu-theme] .hero { border-color: var(--kyu-line); }
+:root[data-kyu-theme] .hero svg { background: #140f0d; }
+/* 低い画面では 店の絵を 小さく・とても低い画面では 消して「開店」と下のボタンを 最初の画面に入れる */
+@media (max-height: 700px) {
+  :root[data-kyu-theme] .hero svg { max-height: 150px; }
+  :root[data-kyu-theme] .hero p { padding: 8px 12px 10px; font-size: 14px; }
+  :root[data-kyu-theme] .info-line { margin-bottom: 10px; }
+}
+@media (max-height: 600px) {
+  :root[data-kyu-theme] .hero svg { display: none; }
+  :root[data-kyu-theme] .hero p { padding: 12px; }
+}
