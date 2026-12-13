@@ -60,6 +60,9 @@
   var G = HM.shell({
     id: 'shop', tag: 'ONE MINUTE IZAKAYA', title: '1分酒場', unit: '円', fmt: yen,
     catch: '注文を正確にさばいて、60秒で売上を積み上げる',
+    kyuTut: '注文をよく見て、お盆にのせて提供を',
+    kyuResult: '本日もおつかれさまでした。いい商いでした',
+    kyuBest: '自己ベスト更新。繁盛していますね',
     startLabel: '開店',
     recordsExtra: recordsExtra,
     hero: heroSVG(),
