@@ -68,6 +68,7 @@
     hero: heroSVG(),
     tutorial: tutorial,
     onStart: start,
+    daily: { key: 'ippun-shop.daily', seed: 'ippun-shop' },
     badgeOK: function (id, rec) {
       switch (id) {
         case 'first': return rec.served >= 1;
@@ -241,9 +242,10 @@
   }
 
   function start() {
+    rnd = G.daily ? G.daily.rng : Math.random; // 今日の1回は 日付で 決まる 乱数（客と 注文の 並びが みんな 同じ）
     S = {
       t: 0, sales: 0, served: 0, wrong: 0, left: 0, streak: 0, maxStreak: 0, rush: 0, bulk: 0, tips: 0, bonus: 0, party: 0, serveT: 0, goods: 0,
-      cust: null, bag: [], gap: 0.2, over: false, alive: true, look: Math.floor(Math.random() * 6), log: []
+      cust: null, bag: [], gap: 0.2, over: false, alive: true, look: Math.floor(rnd() * 6), log: []
     };
     renderShelf();
     renderBag();
@@ -543,6 +545,8 @@
       subHTML: '<div class="sub-m">店の格：<b>' + HM.esc(rank.name) + '</b> ' + '★★★★★'.slice(0, rank.star) + '☆☆☆☆☆'.slice(0, 5 - rank.star) + '</div>',
       extraHTML: extra,
       stats: [[S.served + '<small>組</small>', '提供', 'res-served'], [S.maxStreak + '<small>組</small>', '最高連続', 'res-streak'], [(S.wrong + S.left) + '<small>組</small>', 'ミス', 'res-miss']],
+      cardStars: rank.star, cardStarMax: 5,
+      cardLines: ['店の格「' + rank.name + '」', S.served + '組に提供・客単価 ' + yen(unit) + '円', '平均 ' + avgT.toFixed(1) + '秒' + (S.maxStreak >= 3 ? '・' + S.maxStreak + '組連続' : '')],
       shareLines: ['売上 ' + yen(S.sales) + '円 → 店の格「' + rank.name + '」' + '★★★★★'.slice(0, rank.star), S.served + '組に提供・客単価 ' + yen(unit) + '円・平均 ' + avgT.toFixed(1) + '秒' + (S.maxStreak >= 3 ? '・' + S.maxStreak + '組連続' : '')]
     });
   }
@@ -577,7 +581,7 @@
 
   /* ---------- テスト用の窓口（遊びには使わない） ---------- */
   window.__shop = {
-    C: C,
+    C: C, G: G,
     state: function () {
       if (!S) return null;
       return { t: S.t, sales: S.sales, served: S.served, wrong: S.wrong, left: S.left, streak: S.streak, maxStreak: S.maxStreak, bag: S.bag.slice(),
