@@ -148,13 +148,19 @@ def test_stamp(browser, base):
     for w, h in ((320, 568), (375, 667), (390, 844)):
         ctx, pg = page(browser, base, w, h)
         pg.wait_for_timeout(500)
-        r = pg.evaluate("""(()=>{const R=e=>e&&e.getClientRects().length?e.getBoundingClientRect():null;
+        # 最初の画面：プレイと 今日の1回 ／ いちばん下まで スクロール：どのボタンも
+        js = """(sel)=>{const R=e=>e&&e.getClientRects().length?e.getBoundingClientRect():null;
           const s=R(document.querySelector('.kyb-stamp'));const out=[];
-          for(const e of document.querySelectorAll('#scr-ready button, #scr-ready a')){const b=R(e);if(!b)continue;
+          for(const e of document.querySelectorAll(sel)){const b=R(e);if(!b||b.bottom<0||b.top>innerHeight)continue;
             if(s&&!(s.right<=b.left||s.left>=b.right||s.bottom<=b.top||s.top>=b.bottom)) out.push(e.id||e.textContent.trim().slice(0,8));}
           const d=R(document.getElementById('daily-start'));
-          return {out, stamp:!!s, dailyIn: !!d && d.bottom <= innerHeight}})()""")
-        check("D6 %dx%d：刻印と ボタンが 重ならない" % (w, h), not r["out"], r)
+          return {out, stamp:!!s, dailyIn: !!d && d.bottom <= innerHeight}}"""
+        r = pg.evaluate(js, "#start, #daily-start")
+        pg.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+        pg.wait_for_timeout(150)
+        r2 = pg.evaluate(js, "#scr-ready button, #scr-ready a")
+        pg.evaluate("window.scrollTo(0, 0)")
+        check("D6 %dx%d：刻印と プレイ・今日の1回（最初の画面）／いちばん下の ボタンが 重ならない" % (w, h), not r["out"] and not r2["out"], (r, r2))
         check("D6 %dx%d：今日の1回が 最初の画面に入る" % (w, h), r["dailyIn"], r)
         ctx.close()
 
