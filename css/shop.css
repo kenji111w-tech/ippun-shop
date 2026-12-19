@@ -178,3 +178,31 @@
   :root[data-kyu-theme] .hero svg { display: none; }
   :root[data-kyu-theme] .hero p { padding: 12px; }
 }
+
+/* 手ざわり：お客さんの ひとこと・顔・連続の お祝い（表示だけ） */
+.cust-say { position: absolute; left: 10px; top: -12px; z-index: 6; max-width: 150px; padding: 3px 10px; border-radius: 10px; pointer-events: none;
+  background: #f3ead8; color: #1d1a16; font-size: 14px; font-weight: 900; white-space: nowrap; box-shadow: 0 4px 12px -4px #000; }
+.cust-say::after { content: ""; position: absolute; left: 22px; bottom: -6px; border: 6px solid transparent; border-top-color: #f3ead8; border-bottom: 0; }
+.cust-say.bad { background: #ffdfd9; color: #8a1d10; }
+.cust-say.bad::after { border-top-color: #ffdfd9; }
+.cust-say.on { animation: custSay 1.1s ease-out both; }
+@keyframes custSay { 0% { opacity: 0; transform: translateY(6px) scale(.85); } 14% { opacity: 1; transform: translateY(0) scale(1.06); } 24% { transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+.face.hop { animation: faceHop .45s ease-out; }
+.face.fume { animation: faceFume .4s linear; }
+@keyframes faceHop { 0%, 100% { transform: none; } 40% { transform: translateY(-7px) scale(1.06); } 70% { transform: translateY(1px); } }
+@keyframes faceFume { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-4deg); } 50% { transform: translateX(4px) rotate(4deg); } 80% { transform: translateX(-2px); } }
+.streak.mile { animation: streakMile .6s cubic-bezier(.2,.9,.3,1.3); box-shadow: 0 0 0 3px rgba(245,194,27,.35); }
+@keyframes streakMile { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }
+.streak-burst { position: absolute; right: 10px; top: 10px; z-index: 6; pointer-events: none; text-align: center; padding: 4px 12px 5px; border-radius: 12px;
+  background: rgba(18,14,12,.94); border: 2px solid var(--accent); }
+.streak-burst b { display: block; font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1.15; white-space: nowrap; }
+.streak-burst span { display: block; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.streak-burst.gold { border-color: #F5C21B; }
+.streak-burst.gold b { color: #F5C21B; }
+.streak-burst.on { animation: streakBurst 1s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes streakBurst { 0% { opacity: 0; transform: scale(.6); } 18% { opacity: 1; transform: scale(1.12); } 30% { transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cust-say.on, .streak-burst.on { animation: shopFade 1s linear both; }
+  .face.hop, .face.fume, .streak.mile { animation: none; }
+}
+@keyframes shopFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }

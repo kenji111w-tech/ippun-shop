@@ -116,6 +116,10 @@
       tone(220, t, 0.18, 'square', 0.07, null, 150);
       tone(185, t + 0.16, 0.24, 'square', 0.07, null, 120);
     },
+    // 連続の お祝い（3・5・10…）：数が ふえるほど 音が ふえる
+    streak: function (t, n) { [784, 988, 1175, 1568, 1976].slice(0, n >= 10 ? 5 : n >= 5 ? 4 : 3).forEach(function (f, i) { tone(f, t + i * 0.07, 0.18, 'triangle', 0.08); }); },
+    // お客さんが よろこぶ：小さく 上がる ふた声
+    happy: function (t) { tone(660, t + 0.36, 0.07, 'sine', 0.05, null, 880); tone(880, t + 0.44, 0.09, 'sine', 0.05, null, 1100); },
     leave: function (t) { tone(440, t, 0.3, 'triangle', 0.1, null, 220); },
     door: function (t) { tone(1319, t, 0.12, 'sine', 0.09); tone(1047, t + 0.1, 0.18, 'sine', 0.09); },
     /* 共通 */

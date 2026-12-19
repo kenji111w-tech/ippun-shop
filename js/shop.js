@@ -253,7 +253,8 @@
     $('#face').innerHTML = '';
     $('#mood').textContent = '';
     $('#ctag').hidden = true;
-    $('#streak').hidden = true;
+    $('#streak').hidden = true; $('#streak').classList.remove('mile');
+    $('#cust-say').hidden = true; $('#streak-burst').hidden = true;
     $('#pop').hidden = true;
     $('#sales').textContent = '0';
     G.show('scr-play');
@@ -368,9 +369,43 @@
     $('#counter').classList.add('leave');
   }
 
-  function paintStreak() {
+  function paintStreak(mile) {
     var s = $('#streak');
     if (S.streak >= 2) { s.hidden = false; s.textContent = S.streak + '組連続'; } else s.hidden = true;
+    s.classList.remove('mile');
+    if (mile) { void s.offsetWidth; s.classList.add('mile'); }
+  }
+
+  /* ---------- 手ざわり：お客さんの ひとこと・顔の うごき・連続の お祝い（表示と音だけ。売上・ルール・記録は そのまま） ----------
+   * ひとことは 人数で 順に えらぶ（乱数を つかわない＝今日の1回の 客の並びを 変えない） */
+  var SAY = {
+    fast: ['うまい！', '早いね！', 'いい店だ', 'また来るよ'],
+    ok: ['ありがとう', 'ごちそうさま', 'うん、これこれ'],
+    slow: ['ふう、やっと…', '待ったよ'],
+    wrong: ['頼んでないぞ！', '違うよ…', 'ちょっと！'],
+    left: ['もう帰る！', '遅いよ…']
+  };
+  var FEEL = { MILES: [3, 5, 10] };
+  function isMile(n) { return FEEL.MILES.indexOf(n) >= 0 || (n > 10 && n % 10 === 0); }
+  var sayT = 0;
+  function custSay(text, kind) {
+    var b = $('#cust-say');
+    b.textContent = text;
+    b.className = 'cust-say';
+    b.hidden = false;
+    void b.offsetWidth;
+    b.className = 'cust-say on ' + kind;
+    clearTimeout(sayT); sayT = setTimeout(function () { b.hidden = true; }, 1100);
+    var f = $('#face');
+    f.classList.remove('hop', 'fume'); void f.offsetWidth; f.classList.add(kind === 'good' ? 'hop' : 'fume');
+  }
+  function streakBurst(n) {
+    var b = $('#streak-burst');
+    b.innerHTML = '<b>' + n + '組連続！</b><span>' + (n >= 10 ? '大繁盛' : n >= 5 ? '繁盛中' : 'いい調子') + '</span>';
+    b.className = 'streak-burst'; b.hidden = false; void b.offsetWidth;
+    b.className = 'streak-burst on' + (n >= 10 ? ' gold' : '');
+    clearTimeout(b.__t); b.__t = setTimeout(function () { b.hidden = true; }, 1000);
+    setTimeout(function () { HM.sound.play('streak', n); }, 420);
   }
 
   /* ---------- そうさ ---------- */
@@ -400,6 +435,7 @@
       HM.sound.play('wrong');
       HM.vibrate([40, 40, 40]);
       c.mood = 2; $('#face').innerHTML = faceSVG(2, c.look); $('#mood').textContent = '注文と違う'; $('#mood').className = 'mood m2';
+      custSay(SAY.wrong[(S.wrong - 1) % SAY.wrong.length], 'bad');
       toastPop('<b>注文違い</b><span id="why">' + HM.esc(why) + '</span>', 'bad', 1700);
       $('#counter').classList.add('shake');
       setTimeout(function () { $('#counter').classList.remove('shake'); }, 400);
@@ -426,11 +462,15 @@
     HM.vibrate(12);
     $('#sales').textContent = yen(S.sales);
     $('#face').innerHTML = faceSVG(0, c.look); $('#mood').textContent = 'ごちそうさま'; $('#mood').className = 'mood m0';
+    var rr = Math.max(0, c.left / c.wait), lines = rr >= C.MOOD[0] ? SAY.fast : rr >= C.MOOD[1] ? SAY.ok : SAY.slow;
+    custSay(lines[(S.served - 1) % lines.length], 'good');
+    HM.sound.play('happy');
+    if (isMile(S.streak)) streakBurst(S.streak);
     floatAt($('#counter'), '+' + yen(total) + '円', 'plus');
     var detail = '品代 ' + yen(goods) + '円' + (tip ? '＋チップ ' + yen(tip) + '円' : '') + (bonus ? '＋' + (c.type === 'bulk' ? '団体・' : '') + (S.streak >= C.STREAK_FROM ? '連続' : '') + 'ボーナス ' + yen(bonus) + '円' : '');
     toastPop('<b>毎度あり</b><span>' + HM.esc(detail) + '</span>', 'good', 1100);
     leaveCustomer();
-    paintStreak();
+    paintStreak(isMile(S.streak));
   }
 
   $('#shelf').addEventListener('click', function (e) {
@@ -475,6 +515,8 @@
         S.left++; S.streak = 0;
         S.log.push({ ok: false, why: '待ちきれずに帰った' });
         HM.sound.play('leave');
+        $('#face').innerHTML = faceSVG(2, S.cust.look); $('#mood').textContent = MOOD_TEXT[2]; $('#mood').className = 'mood m2';
+        custSay(SAY.left[(S.left - 1) % SAY.left.length], 'bad');
         toastPop('<b>待ちきれずに帰られた</b>', 'bad', 1200);
         leaveCustomer();
         paintStreak();
