@@ -107,6 +107,26 @@ def main():
                 noBtn: !btns.some(b => hit(b, say) || hit(b, bu)), inCounter: bu.top >= co.top && bu.bottom <= co.bottom + 12 }; })()""")
             check("%dx%d：ひとこと・お祝いが 画面の中・ボタンに 重ならない・はみ出さない" % (w, h), r["inView"] and r["noBtn"] and r["inCounter"] and no_overflow(pg), r)
             ctx.close()
+        print("[4] 「N組連続！」は つぎの お客さんの 注文に かからない")
+        for w, h in ((320, 568), (390, 844)):
+            ctx, pg = page(browser, w=w, h=h, se=False)
+            begin(pg)
+            for _ in range(2):
+                serve(pg)
+            wait_cust(pg)
+            for it in pg.evaluate("__shop.answer()"):
+                pg.click('#shelf [data-id="%s"]' % it)
+            pg.evaluate("""window.__ov = []; (function f(){ const b = document.getElementById('streak-burst'); const st = __shop.state(); if (!st) return;
+              const o = document.getElementById('order').getBoundingClientRect(), q = b.getBoundingClientRect();
+              const hit = !(o.right <= q.left || o.left >= q.right || o.bottom <= q.top || o.top >= q.bottom);
+              window.__ov.push([!b.hidden && +getComputedStyle(b).opacity > 0.05, !!st.cust, hit]); if (window.__ov.length < 120) requestAnimationFrame(f); })(); 0""")
+            pg.click("#checkout")
+            pg.wait_for_function("window.__ov.length >= 120", timeout=5000)
+            ov = pg.evaluate("window.__ov")
+            shown = any(x[0] for x in ov)
+            both = [i for i, x in enumerate(ov) if x[0] and x[1] and x[2]]
+            check("%dx%d：お祝いは 出る・つぎの お客さんの 注文とは 同時に 出ない" % (w, h), shown and not both and any(x[1] for x in ov[60:]), (shown, both[:5]))
+            ctx.close()
         browser.close()
     srv.shutdown()
     sys.exit(helpers.summary(t0))

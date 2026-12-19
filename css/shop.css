@@ -199,10 +199,11 @@
 .streak-burst span { display: block; font-size: 11px; font-weight: 800; color: var(--ink-2); }
 .streak-burst.gold { border-color: #F5C21B; }
 .streak-burst.gold b { color: #F5C21B; }
-.streak-burst.on { animation: streakBurst 1s cubic-bezier(.2,.9,.3,1.2) both; }
+.streak-burst.on { animation: streakBurst .64s cubic-bezier(.2,.9,.3,1.2) both; } /* つぎの お客さん（0.7秒後）より 前に 消える */
 @keyframes streakBurst { 0% { opacity: 0; transform: scale(.6); } 18% { opacity: 1; transform: scale(1.12); } 30% { transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .cust-say.on, .streak-burst.on { animation: shopFade 1s linear both; }
+  .streak-burst.on { animation-duration: .64s; }
   .face.hop, .face.fume, .streak.mile { animation: none; }
 }
 @keyframes shopFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }

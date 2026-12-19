@@ -295,6 +295,7 @@
   }
 
   function newCustomer() {
+    hideBurst(); // 前のお祝いが 残っていたら 消してから 注文を出す
     var ph = phaseAt(S.t);
     var type = 'normal';
     if (S.t >= C.SPECIAL_FROM && S.t < C.TIME - 6) {
@@ -399,12 +400,15 @@
     var f = $('#face');
     f.classList.remove('hop', 'fume'); void f.offsetWidth; f.classList.add(kind === 'good' ? 'hop' : 'fume');
   }
+  var BURST_MS = Math.min(1000, Math.round(C.NEXT_DELAY * 1000) - 60);
+  function hideBurst() { var b = $('#streak-burst'); clearTimeout(b.__t); b.hidden = true; b.className = 'streak-burst'; }
   function streakBurst(n) {
     var b = $('#streak-burst');
     b.innerHTML = '<b>' + n + '組連続！</b><span>' + (n >= 10 ? '大繁盛' : n >= 5 ? '繁盛中' : 'いい調子') + '</span>';
     b.className = 'streak-burst'; b.hidden = false; void b.offsetWidth;
     b.className = 'streak-burst on' + (n >= 10 ? ' gold' : '');
-    clearTimeout(b.__t); b.__t = setTimeout(function () { b.hidden = true; }, 1000);
+    // つぎの お客さん（NEXT_DELAY 0.7秒後）の 注文に かからないよう、その前に 消す（CSS の .64s と同じ）
+    clearTimeout(b.__t); b.__t = setTimeout(hideBurst, BURST_MS);
     setTimeout(function () { HM.sound.play('streak', n); }, 420);
   }
 
