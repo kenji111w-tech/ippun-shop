@@ -51,7 +51,8 @@ def test_first_play(browser, base):
     pieces = sum(l["n"] for l in s["cust"]["lines"])
     check("序盤の注文は 1〜2こ", 1 <= pieces <= 2, s["cust"]["lines"])
     names = pg.inner_text("#shelf")
-    check("品書きは 絵文字＋名前＋値段", "生ビール" in names and "🍺" in names and "¥580" in names)
+    check("品書きは 絵（SVG・絵文字なし）＋名前＋値段", "生ビール" in names and "¥580" in names and "🍺" not in names
+          and pg.locator("#shelf .item .ie svg").count() == 9)
     check("客の顔・表情の文字・待ち時間ゲージ", pg.locator("#face svg").count() == 1 and pg.inner_text("#mood") == "上機嫌" and pg.is_visible("#wait"))
     # お盆に のせる・戻す
     put(pg, ["karaage", "highball", "karaage"])

@@ -15,7 +15,7 @@
 @keyframes comein { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes goout { to { transform: translateX(-60px); opacity: 0; } }
 .cust { width: 96px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 6px; }
-.face { width: 70px; height: 70px; }
+.face { width: 76px; height: 76px; }
 .face-svg { width: 100%; height: 100%; display: block; }
 .mood { font-size: 12px; font-weight: 700; border-radius: 4px; padding: 0 6px; background: var(--card-2); border: 1px solid var(--line); white-space: nowrap; }
 .mood:empty { visibility: hidden; }
@@ -207,3 +207,75 @@
   .face.hop, .face.fume, .streak.mile { animation: none; }
 }
 @keyframes shopFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ===== 磨き（KYUPPO WORKS 設定書 v1・大人＝ダーク）：夜の 酒場の 色・金の ふち・やわらかい 灯り（見た目だけ） ===== */
+:root[data-kyu-theme="dark"] {
+  --kyu-bg: #14121C; --kyu-bg-2: #1A1724; --kyu-surface: #1F1B2E; --kyu-surface-2: #2A2438; --kyu-line: #3A3248;
+  --kyu-ink: #F3EBDD; --kyu-ink-2: #B4AAA0; --kyu-key: #E9B949; --kyu-key-hi: #F5D27A; --kyu-key-ledge: #9C7A22; --kyu-key-ink: #1F1810;
+  --shop-gold: #E9B949; --shop-teal: #3FB8A8; --shop-wine: #A8324A; --shop-wood: #6E4A2E; --shop-wood-2: #3E2A1C;
+}
+:root[data-kyu-theme] body { background: radial-gradient(120% 60% at 50% 0%, #241E33 0%, #14121C 60%) fixed; }
+:root[data-kyu-theme] .title-logo { letter-spacing: .06em; text-shadow: 0 0 18px rgba(233,185,73,.25); }
+:root[data-kyu-theme] .title-logo small { color: var(--shop-gold); letter-spacing: .3em; }
+:root[data-kyu-theme] .hero { border-color: rgba(233,185,73,.35); box-shadow: 0 0 0 1px rgba(233,185,73,.12), 0 18px 40px rgba(0,0,0,.45); }
+:root[data-kyu-theme] .hero svg { background: #1A1524; }
+:root[data-kyu-theme] .btn.primary { background: linear-gradient(#F5D27A, #E9B949 55%, #D9A63A); text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+
+/* HUD：のこり秒は 金の 灯り・売上は 生成り（数字は 揺れない） */
+.shop-play { background: transparent; }
+:root[data-kyu-theme] .shop-play .hud .mid b { color: var(--shop-gold); text-shadow: 0 0 12px rgba(233,185,73,.35); font-variant-numeric: tabular-nums; }
+:root[data-kyu-theme] .shop-play .scorebox b { font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(243,235,221,.15); }
+:root[data-kyu-theme] .timebar { background: #0E0C14; box-shadow: inset 0 0 0 1px rgba(233,185,73,.18); }
+:root[data-kyu-theme] .timebar i { background: linear-gradient(90deg, #C9952E, #E9B949); box-shadow: 0 0 8px rgba(233,185,73,.5); }
+:root[data-kyu-theme] .timebar.low i { background: linear-gradient(90deg, #8A2436, #C8455E); box-shadow: 0 0 8px rgba(200,69,94,.6); }
+
+/* カウンター：うしろの たなに びん・あたたかい 灯り・手前は 木の カウンターに 金の ふち */
+.counter {
+  background:
+    radial-gradient(60% 90% at 22% 30%, rgba(233,185,73,.20), rgba(233,185,73,0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Crect y='38' width='120' height='3' fill='%235A3E2B'/%3E%3Cg opacity='.55' stroke='%233A2630' stroke-width='1'%3E%3Crect x='6' y='14' width='9' height='24' rx='3' fill='%233FB8A8'/%3E%3Crect x='8.5' y='8' width='4' height='7' fill='%233FB8A8'/%3E%3Crect x='22' y='20' width='10' height='18' rx='3' fill='%23A8324A'/%3E%3Crect x='25' y='14' width='4' height='7' fill='%23A8324A'/%3E%3Crect x='40' y='10' width='8' height='28' rx='3' fill='%23E9B949'/%3E%3Crect x='42' y='4' width='4' height='7' fill='%23E9B949'/%3E%3Cpath d='M58 26h10l-1.5 12h-7z' fill='%23F3EBDD' fill-opacity='.3'/%3E%3Crect x='76' y='16' width='10' height='22' rx='3' fill='%236DB24A'/%3E%3Crect x='79' y='10' width='4' height='7' fill='%236DB24A'/%3E%3Crect x='94' y='22' width='9' height='16' rx='3' fill='%23C97A2C'/%3E%3Crect x='96.5' y='16' width='4' height='7' fill='%23C97A2C'/%3E%3C/g%3E%3C/svg%3E") 0 6px / 120px 44px repeat-x,
+    linear-gradient(#2A2236 0, #221B2E 46px, #3E2A1C 46px, #2E1F15 100%);
+  border: 1px solid rgba(233,185,73,.28); border-radius: 16px;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.25), 0 10px 24px -12px rgba(0,0,0,.7);
+}
+.counter::before { height: 5px; background: linear-gradient(90deg, rgba(233,185,73,0), rgba(233,185,73,.55), rgba(233,185,73,0)); }
+.counter::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 0 0 16px 16px; background: linear-gradient(#B88A4A, #6E4A2E); box-shadow: 0 -1px 0 rgba(233,185,73,.6); pointer-events: none; }
+.face { filter: drop-shadow(0 3px 0 rgba(58,38,48,.35)); }
+.mood { background: rgba(20,18,28,.85); border-color: rgba(233,185,73,.3); }
+.mood.m0 { color: #9FE0B8; }
+.wait { background: #0E0C14; box-shadow: inset 0 0 0 1px rgba(243,235,221,.12); }
+.bubble { background: #F3EBDD; color: #2A2230; border-radius: 12px; box-shadow: 0 0 0 2px rgba(90,62,43,.6), 0 8px 18px -8px rgba(0,0,0,.8); }
+.bubble::before { border-right-color: #F3EBDD; }
+.order .oe { display: inline-flex; align-items: center; justify-content: center; height: 28px; }
+.order .oe svg { width: 28px; height: 28px; }
+.ts-bubble svg { width: 26px; height: 26px; vertical-align: -6px; }
+.ts-bag svg { width: 30px; height: 30px; vertical-align: middle; }
+
+/* お盆：うるし塗りの 丸盆 */
+.bag { background: radial-gradient(120% 160% at 50% 0%, #5A2230 0%, #3A1620 55%, #26101A 100%); border: 2px solid rgba(233,185,73,.4); box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -6px 12px rgba(0,0,0,.35); }
+.chip { background: rgba(243,235,221,.1); border-color: rgba(243,235,221,.18); border-radius: 10px; }
+.chip span { display: flex; }
+.chip span svg { width: 30px; height: 30px; }
+
+/* 品書き：木の 札（上が 明るい）・金の ふち・絵は SVG */
+.item { background: linear-gradient(#3A2A20, #2A1E17 60%, #231912); border: 1px solid rgba(233,185,73,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 0 rgba(10,8,12,.55); }
+:root[data-kyu-theme] .item:active { transform: translateY(2px) scale(.97); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(10,8,12,.55); background: #4A3526; }
+.item .ie { display: flex; align-items: center; justify-content: center; height: clamp(34px, 6.4vh, 56px); }
+.item .ie svg { height: 100%; width: auto; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+.item .in { color: #F3EBDD; }
+:root[data-kyu-theme] .item .ip { color: #D9C9A8; font-variant-numeric: tabular-nums; }
+
+/* 連続の お祝い：店主キュッポが よろこぶ */
+.streak-burst { display: flex; align-items: center; gap: 6px; padding: 4px 12px 5px 6px; background: rgba(20,18,28,.95); box-shadow: 0 0 18px rgba(233,185,73,.3); }
+.kyu-burst { width: 38px; height: 36px; flex: none; }
+.msg-pop { background: rgba(20,18,28,.96); border-color: rgba(233,185,73,.35); border-radius: 14px; }
+
+/* 結果：店の格の よこに 店主キュッポ */
+.rank-main .rank-txt { flex: 1; min-width: 0; }
+.kyu-rank { width: 64px; height: 60px; flex: none; animation: kyuIdle 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes kyuIdle { 0%, 100% { transform: none; } 50% { transform: translateY(-4%) scale(.985, 1.015); } }
+.rank-panel { background: linear-gradient(rgba(233,185,73,.08), rgba(233,185,73,0)) , var(--card); border-color: rgba(233,185,73,.3); }
+:root[data-kyu-theme] .res-score .num { color: var(--shop-gold); text-shadow: 0 0 22px rgba(233,185,73,.3); }
+@media (max-height: 700px) { .item .ie { height: 26px; } .order .oe svg { width: 22px; height: 22px; } .order .oe { height: 22px; } .chip span svg { width: 24px; height: 24px; } .kyu-burst { width: 30px; height: 28px; } }
+@media (max-width: 350px) { .kyu-rank { width: 48px; height: 45px; } }
+@media (prefers-reduced-motion: reduce) { .kyu-rank { animation: none; } }

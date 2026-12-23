@@ -1,7 +1,7 @@
 /* 1分酒場（1分ショップ）：注文どおりに お盆へ のせて 提供する、60秒の 居酒屋 */
 (function () {
   'use strict';
-  var HM = window.HM, $ = HM.$;
+  var HM = window.HM, $ = HM.$, ART = window.ShopArt;
 
   /* ---------- 仮決めの数字（ここだけ変えれば 調整できる） ---------- */
   var C = {
@@ -104,46 +104,12 @@
       '</table></div>' + (miss < 0 ? '' : '');
   }
 
-  function heroSVG() {
-    var s = '<svg viewBox="0 0 300 160" aria-hidden="true"><defs><radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#c2411d"/></radialGradient></defs>' +
-      '<rect width="300" height="160" fill="#140f0d"/><rect y="118" width="300" height="42" fill="#3b2618"/><rect y="118" width="300" height="4" fill="#5a3a24"/>';
-    for (var i = 0; i < 5; i++) s += '<rect x="' + (14 + i * 56) + '" y="0" width="52" height="52" fill="#1c2733"/><text x="' + (40 + i * 56) + '" y="36" font-size="22" fill="#e9e2d0" text-anchor="middle" font-family="serif">' + '酒肴炭焼'.charAt(i % 4) + '</text>';
-    s += '<g transform="translate(250 70)"><path d="M0 -26 v-8" stroke="#333" stroke-width="2"/><ellipse rx="18" ry="24" fill="url(#lg)"/><path d="M-18 -8 h36 M-18 8 h36" stroke="#7a2410" stroke-width="1.5"/><text y="6" font-size="14" text-anchor="middle" fill="#2a0c05" font-family="serif" font-weight="700">酒</text></g>' +
-      faceSVG(0, 0).replace('<svg ', '<svg x="14" y="58" width="64" height="64" ') +
-      '<rect x="88" y="64" width="140" height="48" rx="8" fill="#f3ead8"/><text x="100" y="84" font-size="14" font-weight="800" fill="#1d1a16">生ビール ×2</text><text x="100" y="104" font-size="14" font-weight="800" fill="#1d1a16">唐揚げ ×1</text>' +
-      '<text x="200" y="146" font-size="18" font-weight="800" fill="#f2c14e" text-anchor="end" font-family="sans-serif">¥48,720</text></svg>';
-    return s;
-  }
+  /* 絵は js/shop-art.js（設定書 v1：お客さん 6人・品書き・店主キュッポ・店の 絵） */
 
-  /* お客さんの顔（mood 0=にこにこ 1=ふつう 2=イライラ） */
-  function faceSVG(mood, look) {
-    var L = LOOKS[look % LOOKS.length], k = '#1a1512';
-    var s = '<svg viewBox="0 0 100 100" class="face-svg" aria-hidden="true">';
-    // 肩・スーツ
-    s += '<path d="M8 100 C10 78 30 72 50 72 C70 72 90 78 92 100Z" fill="' + L.suit + '"/>';
-    s += '<path d="M40 73 L50 90 L60 73Z" fill="#e9e4da"/>';
-    if (L.tie) s += '<path d="M47 76 L53 76 L55 96 L50 100 L45 96Z" fill="' + L.tie + '"/>';
-    s += '<rect x="42" y="60" width="16" height="14" fill="' + L.skin + '"/>';
-    s += '<ellipse cx="50" cy="44" rx="25" ry="28" fill="' + L.skin + '"/>';
-    if (L.style === 0) s += '<path d="M24 40 C22 14 78 12 76 40 C72 26 60 22 48 24 C36 24 28 30 24 40Z" fill="' + L.hair + '"/>';
-    if (L.style === 1) s += '<path d="M25 36 C25 18 75 16 75 36 L70 30 C60 24 40 24 30 30Z" fill="' + L.hair + '"/><path d="M34 62 Q50 74 66 62 Q64 70 50 72 Q36 70 34 62Z" fill="' + L.hair + '"/>';
-    if (L.style === 2) s += '<path d="M24 42 C22 28 28 20 36 18 C30 26 30 32 30 40Z M76 42 C78 28 72 20 64 18 C70 26 70 32 70 40Z" fill="' + L.hair + '"/>';
-    if (L.style === 3) s += '<path d="M24 38 C24 16 76 14 76 38 C70 30 60 28 50 30 C40 28 30 30 24 38Z" fill="' + L.hair + '"/><rect x="31" y="40" width="15" height="9" rx="2" fill="none" stroke="' + k + '" stroke-width="2"/><rect x="54" y="40" width="15" height="9" rx="2" fill="none" stroke="' + k + '" stroke-width="2"/><path d="M46 44 h8" stroke="' + k + '" stroke-width="2"/>';
-    if (L.style === 4) s += '<path d="M25 34 C30 16 70 16 75 34 C66 26 34 26 25 34Z" fill="' + L.hair + '"/>';
-    if (mood === 0) {
-      s += '<path d="M33 46 q5 -5 10 0 M57 46 q5 -5 10 0" fill="none" stroke="' + k + '" stroke-width="2.6" stroke-linecap="round"/>';
-      s += '<path d="M40 58 q10 8 20 0" fill="none" stroke="' + k + '" stroke-width="2.6" stroke-linecap="round"/>';
-    } else if (mood === 1) {
-      s += '<path d="M34 46 h8 M58 46 h8" stroke="' + k + '" stroke-width="2.8" stroke-linecap="round"/>';
-      s += '<path d="M42 60 h16" stroke="' + k + '" stroke-width="2.6" stroke-linecap="round"/>';
-    } else {
-      s += '<path d="M32 38 l11 4 M68 38 l-11 4" stroke="' + k + '" stroke-width="2.8" stroke-linecap="round"/>';
-      s += '<path d="M34 47 h8 M58 47 h8" stroke="' + k + '" stroke-width="2.8" stroke-linecap="round"/>';
-      s += '<path d="M41 62 q9 -6 18 0" fill="none" stroke="' + k + '" stroke-width="2.6" stroke-linecap="round"/>';
-      s += '<path d="M80 14 v14 M80 34 v3" stroke="#ff6f5e" stroke-width="4" stroke-linecap="round"/>';
-    }
-    return s + '</svg>';
-  }
+  function heroSVG() { return ART.hero(); }
+  /* お客さんの顔（mood 0=にこにこ 1=ふつう 2=イライラ／'served' よろこぶ・'wrong' おこる・'leave' ぷいっと 帰る） */
+  function faceSVG(mood, look) { return ART.face(mood, look); }
+  function iconOf(id) { return ART.icon(id); }
   var MOOD_TEXT = ['上機嫌', '普通', '不機嫌'];
 
   /* ---------- 状態 ---------- */
@@ -199,8 +165,8 @@
     return (l.except ? ITEM[l.except].name + '以外の' : '') + C.CATS[l.cat] + (l.except ? '' : '（どれでも）') + ' ' + l.n + C.CAT_U[l.cat];
   }
   function lineHTML(l) {
-    if (l.type === 'item' && l.party) return '<li class="ol-twist ol-party" data-item="' + l.id + '"><span class="oe">' + ITEM[l.id].e + '</span><span class="on">' + HM.esc(ITEM[l.id].name) + ' 人数分</span></li>';
-    if (l.type === 'item') return '<li class="ol-item" data-item="' + l.id + '"><span class="oe">' + ITEM[l.id].e + '</span><span class="on">' + HM.esc(ITEM[l.id].name) + '</span><b>×' + l.n + '</b></li>';
+    if (l.type === 'item' && l.party) return '<li class="ol-twist ol-party" data-item="' + l.id + '"><span class="oe">' + iconOf(l.id) + '</span><span class="on">' + HM.esc(ITEM[l.id].name) + ' 人数分</span></li>';
+    if (l.type === 'item') return '<li class="ol-item" data-item="' + l.id + '"><span class="oe">' + iconOf(l.id) + '</span><span class="on">' + HM.esc(ITEM[l.id].name) + '</span><b>×' + l.n + '</b></li>';
     return '<li class="ol-twist"><span class="oe">？</span><span class="on">' + HM.esc(lineText(l)) + '</span></li>';
   }
 
@@ -270,7 +236,7 @@
     C.ITEMS.forEach(function (it, i) {
       var on = i < n;
       h += '<button class="item" data-id="' + it.id + '"' + (on ? '' : ' hidden') + ' aria-label="' + it.name + ' ' + it.price + '円">' +
-        '<span class="ie">' + it.e + '</span><span class="in">' + HM.esc(it.name) + '</span><span class="ip">¥' + yen(it.price) + '</span></button>';
+        '<span class="ie">' + iconOf(it.id) + '</span><span class="in">' + HM.esc(it.name) + '</span><span class="ip">¥' + yen(it.price) + '</span></button>';
     });
     $('#shelf').innerHTML = h;
     $('#shelf').setAttribute('data-n', n);
@@ -290,7 +256,7 @@
     var el = $('#bag-items');
     if (!S.bag.length) { el.innerHTML = '<span class="bag-empty">品書きをタップしてお盆へ</span>'; return; }
     el.innerHTML = S.bag.map(function (id, i) {
-      return '<button class="chip" data-i="' + i + '" aria-label="' + ITEM[id].name + 'を戻す"><span>' + ITEM[id].e + '</span><small>' + HM.esc(ITEM[id].name) + '</small></button>';
+      return '<button class="chip" data-i="' + i + '" aria-label="' + ITEM[id].name + 'を戻す"><span>' + iconOf(id) + '</span><small>' + HM.esc(ITEM[id].name) + '</small></button>';
     }).join('');
   }
 
@@ -404,7 +370,8 @@
   function hideBurst() { var b = $('#streak-burst'); clearTimeout(b.__t); b.hidden = true; b.className = 'streak-burst'; }
   function streakBurst(n) {
     var b = $('#streak-burst');
-    b.innerHTML = '<b>' + n + '組連続！</b><span>' + (n >= 10 ? '大繁盛' : n >= 5 ? '繁盛中' : 'いい調子') + '</span>';
+    // 店主キュッポも よろこぶ（3＝うれしい・5＝わくわく・10〜＝えっへん）
+    b.innerHTML = ART.kyuppoImg(n >= 10 ? 'proud' : n >= 5 ? 'excited' : 'happy', 'kyu-burst') + '<div><b>' + n + '組連続！</b><span>' + (n >= 10 ? '大繁盛' : n >= 5 ? '繁盛中' : 'いい調子') + '</span></div>';
     b.className = 'streak-burst'; b.hidden = false; void b.offsetWidth;
     b.className = 'streak-burst on' + (n >= 10 ? ' gold' : '');
     // つぎの お客さん（NEXT_DELAY 0.7秒後）の 注文に かからないよう、その前に 消す（CSS の .64s と同じ）
@@ -417,7 +384,7 @@
     if (!S || S.over || !S.cust) return;
     if (S.bag.length >= C.BAG_MAX) { toastPop('お盆がいっぱい', 'info', 800); return; }
     S.bag.push(id);
-    HM.sound.play('item', S.bag.length);
+    HM.sound.play(ITEM[id].cat === 'drink' ? 'clink' : 'item', S.bag.length);   // グラスは チン・器は コトッ
     HM.vibrate(6);
     renderBag();
   }
@@ -438,7 +405,7 @@
       S.log.push({ ok: false, why: why });
       HM.sound.play('wrong');
       HM.vibrate([40, 40, 40]);
-      c.mood = 2; $('#face').innerHTML = faceSVG(2, c.look); $('#mood').textContent = '注文と違う'; $('#mood').className = 'mood m2';
+      c.mood = 2; $('#face').innerHTML = faceSVG('wrong', c.look); $('#mood').textContent = '注文と違う'; $('#mood').className = 'mood m2';
       custSay(SAY.wrong[(S.wrong - 1) % SAY.wrong.length], 'bad');
       toastPop('<b>注文違い</b><span id="why">' + HM.esc(why) + '</span>', 'bad', 1700);
       $('#counter').classList.add('shake');
@@ -465,7 +432,7 @@
     if (bonus) setTimeout(function () { HM.sound.play('bonus'); }, 260);
     HM.vibrate(12);
     $('#sales').textContent = yen(S.sales);
-    $('#face').innerHTML = faceSVG(0, c.look); $('#mood').textContent = 'ごちそうさま'; $('#mood').className = 'mood m0';
+    $('#face').innerHTML = faceSVG('served', c.look); $('#mood').textContent = 'ごちそうさま'; $('#mood').className = 'mood m0';
     var rr = Math.max(0, c.left / c.wait), lines = rr >= C.MOOD[0] ? SAY.fast : rr >= C.MOOD[1] ? SAY.ok : SAY.slow;
     custSay(lines[(S.served - 1) % lines.length], 'good');
     HM.sound.play('happy');
@@ -519,7 +486,7 @@
         S.left++; S.streak = 0;
         S.log.push({ ok: false, why: '待ちきれずに帰った' });
         HM.sound.play('leave');
-        $('#face').innerHTML = faceSVG(2, S.cust.look); $('#mood').textContent = MOOD_TEXT[2]; $('#mood').className = 'mood m2';
+        $('#face').innerHTML = faceSVG('leave', S.cust.look); $('#mood').textContent = MOOD_TEXT[2]; $('#mood').className = 'mood m2';
         custSay(SAY.left[(S.left - 1) % SAY.left.length], 'bad');
         toastPop('<b>待ちきれずに帰られた</b>', 'bad', 1200);
         leaveCustomer();
@@ -572,8 +539,9 @@
       return '<li class="' + (i <= idx ? 'on' : '') + (i === idx ? ' me' : '') + '">' + (i <= idx ? '✓ ' : '') + HM.esc(r.name) + '</li>';
     }).join('');
     var extra = '<div class="panel rank-panel" id="rank-panel" data-rank="' + rank.id + '"><h3>今日の店の格</h3>' +
-      '<div class="rank-main">' + rankSVG(rank.star) + '<div><b id="rank-name">' + HM.esc(rank.name) + '</b><small>' +
-      (next ? '次の「' + HM.esc(next.name) + '」まで あと ' + yen(next.min - S.sales) + '円' : '最上位の格') + '</small></div></div>' +
+      '<div class="rank-main">' + rankSVG(rank.star) + '<div class="rank-txt"><b id="rank-name">' + HM.esc(rank.name) + '</b><small>' +
+      (next ? '次の「' + HM.esc(next.name) + '」まで あと ' + yen(next.min - S.sales) + '円' : '最上位の格') + '</small></div>' +
+      ART.kyuppoImg(idx >= 3 ? 'proud' : idx >= 1 ? 'happy' : 'wink', 'kyu-rank') + '</div>' +
       '<ol class="rank-steps">' + steps + '</ol></div>';
     extra += '<div class="panel"><h3>売上の内訳</h3><table class="stat-table" id="breakdown">' +
       '<tr><th>品代</th><td>' + yen(S.goods) + '<small>円</small></td></tr>' +
@@ -600,23 +568,23 @@
   /* ---------- お手本 ---------- */
   function tutorial(G2, stage) {
     stage.innerHTML = '<div class="tut-shop">' +
-      '<div class="ts-top">' + faceSVG(0, 1) + '<div class="ts-bubble"><b>🍺 生ビール ×2</b></div></div>' +
+      '<div class="ts-top">' + faceSVG(0, 1) + '<div class="ts-bubble"><b>' + iconOf('beer') + ' 生ビール ×2</b></div></div>' +
       '<div class="ts-bag" id="ts-bag"><small>お盆</small><span id="ts-items"></span></div>' +
-      '<div class="ts-shelf"><button class="item" id="ts-apple" tabindex="-1"><span class="ie">🍺</span><span class="in">生ビール</span></button>' +
-      '<button class="item" id="ts-bread" tabindex="-1"><span class="ie">🍗</span><span class="in">唐揚げ</span></button>' +
-      '<button class="item" tabindex="-1"><span class="ie">🍢</span><span class="in">焼き鳥</span></button></div>' +
+      '<div class="ts-shelf"><button class="item" id="ts-apple" tabindex="-1"><span class="ie">' + iconOf('beer') + '</span><span class="in">生ビール</span></button>' +
+      '<button class="item" id="ts-bread" tabindex="-1"><span class="ie">' + iconOf('karaage') + '</span><span class="in">唐揚げ</span></button>' +
+      '<button class="item" tabindex="-1"><span class="ie">' + iconOf('yakitori') + '</span><span class="in">焼き鳥</span></button></div>' +
       '<button class="btn primary" id="ts-pay" tabindex="-1">提供する</button></div>';
     var hand = G2.tutHand();
     var items = $('#ts-items');
     G2.tutCap('客の<em>注文</em>を読み…');
     G2.tutAt(900, function () { G2.tutCap('品書きを<em>タップ</em>してお盆へ'); G2.handTo(hand, $('#ts-apple')); });
-    G2.tutAt(1700, function () { G2.tap(hand); HM.sound.play('item', 1); items.textContent = '🍺'; });
+    G2.tutAt(1700, function () { G2.tap(hand); HM.sound.play('clink', 1); items.innerHTML = iconOf('beer'); });
     G2.tutAt(2300, function () { G2.handTo(hand, $('#ts-bread')); });
-    G2.tutAt(3000, function () { G2.tap(hand); HM.sound.play('item', 2); items.textContent = '🍺🍗'; });
+    G2.tutAt(3000, function () { G2.tap(hand); HM.sound.play('item', 2); items.innerHTML = iconOf('beer') + iconOf('karaage'); });
     G2.tutAt(3500, function () { G2.tutCap('間違えたら<em>お盆をタップ</em>で1つ戻す'); G2.handTo(hand, $('#ts-bag')); });
-    G2.tutAt(4300, function () { G2.tap(hand); HM.sound.play('undo'); items.textContent = '🍺'; });
+    G2.tutAt(4300, function () { G2.tap(hand); HM.sound.play('undo'); items.innerHTML = iconOf('beer'); });
     G2.tutAt(4900, function () { G2.handTo(hand, $('#ts-apple')); });
-    G2.tutAt(5500, function () { G2.tap(hand); HM.sound.play('item', 2); items.textContent = '🍺🍺'; });
+    G2.tutAt(5500, function () { G2.tap(hand); HM.sound.play('clink', 2); items.innerHTML = iconOf('beer') + iconOf('beer'); });
     G2.tutAt(6000, function () { G2.tutCap('<em>提供</em>。早いほどチップが増える'); G2.handTo(hand, $('#ts-pay')); });
     G2.tutAt(6800, function () { G2.tap(hand); HM.sound.play('register'); items.textContent = '＋1,160円 チップ＋340円'; });
     G2.tutAt(7800, function () {
@@ -654,6 +622,7 @@
     hold: function (on) { if (S) { if (on) { S.alive = false; cancelAnimationFrame(raf); } else { S.alive = true; lastT = performance.now(); raf = requestAnimationFrame(loop); } } },
     tick: function (dt) { if (S) tick(dt); },
     faceSVG: faceSVG,
+    looks: function () { return ART.CAST.length; },
     rankOf: rankOf
   };
 
